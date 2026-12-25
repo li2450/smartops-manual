@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="智能出图（SmartOpsCAD）AutoCAD 建筑电气制图插件使用说明——淡显、图幅、识图、图名图号专业、批量打印、批量转 PDF、图纸目录。">
+<meta name="description" content="智能出图（SmartOpsCAD）v1.3.26 使用说明——AutoCAD / 浩辰CAD 2017 / 中望CAD 2021 建筑电气制图插件：淡显、图幅、识图、图名图号专业、批量打印、批量转 PDF、图纸目录。">
 <title>智能出图 · 使用说明</title>
 <style>
 :root{
@@ -181,10 +181,10 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:24px 4px 0;displ
 <header class="topbar">
   <a class="brand" href="#top">
     <span class="logo">智</span>
-    <div><b>智能出图</b><small>SmartOpsCAD · AutoCAD 建筑电气制图插件</small></div>
+    <div><b>智能出图</b><small>SmartOpsCAD · AutoCAD / 浩辰CAD / 中望CAD 建筑电气制图插件</small></div>
   </a>
   <div class="top-actions">
-    <span class="badge">v1.3.24</span>
+    <span class="badge">v1.3.26</span>
     <button class="icon-btn" id="themeBtn" title="切换浅色/深色" aria-label="切换浅色/深色">◐</button>
     <button class="icon-btn" id="menuBtn" title="目录" aria-label="打开目录">☰</button>
   </div>
@@ -195,6 +195,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:24px 4px 0;displ
     <p class="nav-title">使用说明</p>
     <a class="nav" href="#intro"><span class="ic">◆</span>认识智能出图</a>
     <a class="nav" href="#install"><span class="ic">⬇</span>安装与升级</a>
+    <a class="nav" href="#multicad"><span class="ic">◈</span>多 CAD 适配</a>
     <a class="nav" href="#quickstart"><span class="ic">▶</span>五步快速上手</a>
     <a class="nav" href="#interface"><span class="ic">▤</span>界面详解</a>
     <a class="nav" href="#commands"><span class="ic">⌘</span>八大命令</a>
@@ -213,15 +214,17 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:24px 4px 0;displ
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <span class="eyebrow">AutoCAD 建筑电气 · 效率工具</span>
-          <h1>智能出图<small>AutoCAD 建筑电气制图插件 · 使用说明</small></h1>
-          <p class="lead">把「底图淡显 → 插/识图框 → 填图名图号专业 → 批量打印 / 转 PDF → 生成与刷新图纸目录」串成一条可重复的工作流。v1.3.6 起能识别普通块（含嵌套块、旋转/缩放、动态块）里的矩形图框，并自动叠上不打印的增强属性框，不改客户原来的块；按 Autodesk 兼容组内置 2010–2024 七份构建，一份 DLL 覆盖同一兼容组。v1.3.7 修复了打印预览不应用所选打印样式表的问题；v1.3.8 新增可选命令 <code>SORECOGALL</code>，可一次识别模型空间和全部布局；v1.3.9 起批量打印 / 批量转 PDF 与打印预览也自动包含模型 + 全部布局的图框（表格带布局列，出图时按图框所属布局绘制并恢复原布局）；v1.3.10 起设置图名图号专业与图纸目录记录也覆盖模型 + 全部布局（目录表仍在当前空间生成/刷新）；v1.3.11 修正「区域设置」——框选区域后会自动读取各图框区域内的文字作为图名/图号（自动拼接拆分片段，可选手动覆盖）；v1.3.12 起这些能力全部走界面按钮：点「智能识图」就是识别模型 + 全部布局，设置图名图号、批量打印/转 PDF、目录、区域读取都按按钮即可，不用手动输入命令；v1.3.13 批量打印 / 批量转 PDF 增加「统一图幅」一键应用到已勾选（A0–A4、全部加长幅、自定义规格），批量转 PDF 双击表格某行可跳到该图所在布局并缩放定位（核对完按 Enter/Esc 返回）；v1.3.14 修复识图：不再把小详图矩形误认成 1:0.012 的假图框，旧假框重新识别时自动清理；v1.3.15 内置规格库扩充为完整 A0–A4 系列（全部 1/8 级差加长，A4 仅标准不加长），并在每次「智能识图」前提供比例识别范围选项：默认只认 GB/T 50001-2017 常用+可用比例，可选 国标+10的倍数 / 国标+5的倍数 / 任意比例。v1.3.16 修复了部分天正建筑图纸（模型视口非规范）批量转 PDF / 打印预览 / 批量打印全是白页的问题；v1.3.17 优化出图速度：模型视口只归一化一次（之后各页/预览不再重复刷新），预览改用 FHD；v1.3.18 批量转 PDF、批量打印和打印预览新增“取消”按钮，可随时取消；v1.3.19 新增「图纸体检报告」：出图前检查图号/图名/比例/图框重叠，出图后自动核对实际 PDF 是否空白、合并页数是否正确；v1.3.20 体检报告新增秒表：记录本次从开始转到最后的实际总耗时（含出图/合并拆分）；v1.3.21 新增固定网址的在线使用说明（功能区/经典菜单「使用说明」按钮，点开浏览器即看最新版）；v1.3.22 体检支持「免填此页」：封皮、目录、居住建筑节能设计审查备案表等没有图名图号的页面不再报错；v1.3.23 生成/刷新目录前可预览并调整行顺序（把无图名图号页调到最前），批量转 PDF 可逐张修改输出文件名；v1.3.24 目录预览改为与目录表一致的「序号…备注」列，并支持双击任意一行跳到该图框核对。</p>
+          <span class="eyebrow">AutoCAD · 浩辰CAD · 中望CAD 建筑电气 · 效率工具</span>
+          <h1>智能出图<small>AutoCAD / 浩辰CAD 2017 / 中望CAD 2021 使用说明</small></h1>
+          <p class="lead">把「底图淡显 → 插/识图框 → 填图名图号专业 → 批量打印 / 转 PDF → 生成与刷新图纸目录」串成一条可重复的工作流。v1.3.6 起能识别普通块（含嵌套块、旋转/缩放、动态块）里的矩形图框，并自动叠上不打印的增强属性框，不改客户原来的块；按 Autodesk 兼容组内置 2010–2024 七份构建，一份 DLL 覆盖同一兼容组。v1.3.7 修复了打印预览不应用所选打印样式表的问题；v1.3.8 新增可选命令 <code>SORECOGALL</code>，可一次识别模型空间和全部布局；v1.3.9 起批量打印 / 批量转 PDF 与打印预览也自动包含模型 + 全部布局的图框（表格带布局列，出图时按图框所属布局绘制并恢复原布局）；v1.3.10 起设置图名图号专业与图纸目录记录也覆盖模型 + 全部布局（目录表仍在当前空间生成/刷新）；v1.3.11 修正「区域设置」——框选区域后会自动读取各图框区域内的文字作为图名/图号（自动拼接拆分片段，可选手动覆盖）；v1.3.12 起这些能力全部走界面按钮：点「智能识图」就是识别模型 + 全部布局，设置图名图号、批量打印/转 PDF、目录、区域读取都按按钮即可，不用手动输入命令；v1.3.13 批量打印 / 批量转 PDF 增加「统一图幅」一键应用到已勾选（A0–A4、全部加长幅、自定义规格），批量转 PDF 双击表格某行可跳到该图所在布局并缩放定位（核对完按 Enter/Esc 返回）；v1.3.14 修复识图：不再把小详图矩形误认成 1:0.012 的假图框，旧假框重新识别时自动清理；v1.3.15 内置规格库扩充为完整 A0–A4 系列（全部 1/8 级差加长，A4 仅标准不加长），并在每次「智能识图」前提供比例识别范围选项：默认只认 GB/T 50001-2017 常用+可用比例，可选 国标+10的倍数 / 国标+5的倍数 / 任意比例。v1.3.16 修复了部分天正建筑图纸（模型视口非规范）批量转 PDF / 打印预览 / 批量打印全是白页的问题；v1.3.17 优化出图速度：模型视口只归一化一次（之后各页/预览不再重复刷新），预览改用 FHD；v1.3.18 批量转 PDF、批量打印和打印预览新增“取消”按钮，可随时取消；v1.3.19 新增「图纸体检报告」：出图前检查图号/图名/比例/图框重叠，出图后自动核对实际 PDF 是否空白、合并页数是否正确；v1.3.20 体检报告新增秒表：记录本次从开始转到最后的实际总耗时（含出图/合并拆分）；v1.3.21 新增固定网址的在线使用说明（功能区/经典菜单「使用说明」按钮，点开浏览器即看最新版）；v1.3.22 体检支持「免填此页」：封皮、目录、居住建筑节能设计审查备案表等没有图名图号的页面不再报错；v1.3.23 生成/刷新目录前可预览并调整行顺序（把无图名图号页调到最前），批量转 PDF 可逐张修改输出文件名；v1.3.24 目录预览改为与目录表一致的「序号…备注」列，并支持双击任意一行跳到该图框核对。v1.3.25 新增浩辰CAD 2017 / 中望CAD 2021 多宿主适配（NETLOAD 加载，无 Ribbon 入口）：中望 2021 已实测体检、单张与合并 PDF；浩辰 2017 已实测识图、目录、体检，但其 2017 版 .NET PlotEngine 会在 BeginPage 崩溃，因此自动打印/PDF 已安全禁用（可用命令，手工 PLOT 出图）。v1.3.26 合并 SOPRINT 实体打印修复（不再报 eNoFileName、竖版 A4 不再横打）及批量打印窗口左下「打印预览…」按钮。</p>
           <div class="cta">
             <a class="btn primary" href="#quickstart">开始上手 →</a>
-            <a class="btn ghost" href="#changelog">查看 v1.3.24 更新</a>
+            <a class="btn ghost" href="#changelog">查看 v1.3.26 更新</a>
           </div>
           <div class="hero-pills">
             <span class="pill">AutoCAD 2010–2024 x64</span>
+            <span class="pill">浩辰CAD 2017 x64（部分）</span>
+            <span class="pill">中望CAD 2021 x64</span>
             <span class="pill">天正 T20 / T30</span>
             <span class="pill">.NET 3.5（2010）/ 4.x</span>
             <span class="pill">无需管理员权限</span>
@@ -263,17 +266,28 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:24px 4px 0;displ
       <div class="card">
         <div class="steps">
           <div class="step"><b>保存图纸并完全退出 AutoCAD / 天正</b><span>插件 DLL 被运行时占用，不退出会导致安装程序无法覆盖（会明确报错，不会静默失败）。</span></div>
-          <div class="step"><b>运行安装程序 <code>智能出图_v1.3.24_安装包.exe</code></b><span>自动检测本机 64 位 AutoCAD：内置 7 个兼容组构建（2010 / 2013 / 2015 / 2017 / 2018 / 2019 / 2021 SDK），覆盖 AutoCAD 2010–2024；同一组共用一份 DLL（如 2013 构建同时用于 2013 与 2014，2021 构建同时用于 2021–2024）。</span></div>
+          <div class="step"><b>运行安装程序 <code>智能出图_v1.3.26_安装包.exe</code></b><span>自动检测本机 64 位 AutoCAD：内置 7 个兼容组构建（2010 / 2013 / 2015 / 2017 / 2018 / 2019 / 2021 SDK），覆盖 AutoCAD 2010–2024；同一组共用一份 DLL（如 2013 构建同时用于 2013 与 2014，2021 构建同时用于 2021–2024）。浩辰CAD 2017 / 中望CAD 2021 不使用此安装包，见下方「多 CAD 适配」。</span></div>
           <div class="step"><b>点击「安装 / 修复」</b><span>按当前用户安装，无需管理员权限。文件写到 <code>%APPDATA%\Autodesk\ApplicationPlugins\SmartOpsCAD.bundle</code>，并写入当前用户的托管自动加载项。</span></div>
           <div class="step"><b>重新启动 AutoCAD / 天正</b><span>顶部出现「智能操作」功能区选项卡或经典菜单；看不到时先输入 <code>SOUI</code> 回车重试挂载，或直接输命令使用全部功能。</span></div>
         </div>
         <div class="note warn" style="margin-top:14px"><b>关于 Windows 提示：</b>安装包未做商业代码签名，其它电脑首次运行时 SmartScreen / 杀毒软件可能提示“未知发布者”，请按贵司内部流程确认或后续用企业证书签名。安装程序支持 <code>/list</code> 自检与 <code>/extract:目录</code> 释放载荷与源码供校验。</div>
-        <div class="note tip"><b>升级说明：</b>升级 / 修复会覆盖插件旧文件，不删除图纸、不改用户设置、不动 DWG 内已有数据。v1.3.24 安装后已有图纸无需重建；点功能区 / 经典菜单的「智能识图」按钮即按模型 + 全部布局识别（生成不打印的智能属性框）；如需按图号重排旧目录点一次「刷新图纸目录」按钮即可。</div>
+        <div class="note tip"><b>升级说明：</b>升级 / 修复会覆盖插件旧文件，不删除图纸、不改用户设置、不动 DWG 内已有数据。v1.3.26 安装后已有图纸无需重建；点功能区 / 经典菜单的「智能识图」按钮即按模型 + 全部布局识别（生成不打印的智能属性框）；如需按图号重排旧目录点一次「刷新图纸目录」按钮即可。</div>
       </div>
       <div class="grid g3" style="margin-top:14px">
         <div class="tile"><div class="t-ic">⚙</div><b>配置与日志位置</b><span>设置：<code>%APPDATA%\SmartOpsCAD\settings.ini</code><br>日志：<code>%APPDATA%\SmartOpsCAD\logs\smartops.log</code></span></div>
         <div class="tile"><div class="t-ic">⌘</div><b>命令行直接用</b><span><code>SOFADE</code> <code>SOINSERT</code> <code>SORECOG</code> <code>SORECOGALL</code> <code>SOINFO</code> <code>SOPRINT</code> <code>SOPDF</code> <code>SOCATALOG</code> <code>SOREFRESH</code></span></div>
         <div class="tile"><div class="t-ic">◎</div><b>数据保存在 DWG 内</b><span>图框、属性、目录表、展示位置等业务数据随图纸保存；换电脑打开不丢。</span></div>
+      </div>
+      <div class="card" id="multicad" style="margin-top:14px">
+        <h3><span class="dot"></span>多 CAD 适配：浩辰CAD 2017 / 中望CAD 2021（v1.3.25 起，v1.3.26 合并打印修复）</h3>
+        <p>两个宿主使用交付包内的独立 DLL，不改 CAD 安装文件；没有功能区/经典菜单，也不支持 <code>SOUI</code>，加载后用命令行或 APPLOAD 启动组。</p>
+        <ul style="padding-left:20px;font-size:13.5px">
+          <li><b>中望CAD 2021 x64</b>：关闭 CAD → 命令行 <code>NETLOAD</code> → 选 <code>中望CAD2021_x64\SmartOps.dll</code>；可用 <code>SORECOGALL</code> / <code>SOINFO</code> / <code>SOCATALOG</code> / <code>SOREFRESH</code> / <code>SOHEALTH</code> / <code>SOPDF</code> / <code>SOPRINT</code> / <code>SOHELP</code>。实测：体检（3 空间 3 图框）、单张与合并 PDF（合并 pypdf 3 页）。中望 PDF 1.7 压缩 XRef/对象流已支持，默认设备选 <code>DWG to PDF.pc5</code>。</li>
+          <li><b>浩辰CAD 2017 x64</b>：关闭 CAD → <code>NETLOAD</code> → 选 <code>浩辰CAD2017_x64\SmartOps.dll</code>；可用 <code>SORECOGALL</code> / <code>SORECOG</code> / <code>SOINFO</code> / <code>SOCATALOG</code> / <code>SOREFRESH</code> / <code>SOHEALTH</code> / <code>SOHELP</code>。实测识图、目录、体检通过。<b>自动打印/转 PDF 暂不可用</b>：本机浩辰 2017 标准版的 .NET PlotEngine 一调用 BeginPage 就触发宿主崩溃（“浩辰CAD错误报告”）；v1.3.26 已禁用该入口并返回中文提示，不再带崩 CAD。请用浩辰自带的 PLOT 手工出图，或换中望/AutoCAD。</li>
+          <li><b>每次启动自动加载</b>：命令行 <code>APPLOAD</code> → 启动组/启动套件 → 内容 → 添加对应 DLL；或每次启动手动 <code>NETLOAD</code>。</li>
+          <li><b>AutoCAD 用户</b>：安装包已更新 v1.3.26；功能区/经典菜单/命令不变。v1.3.26 合并了 SOPRINT 实体打印修复与批量打印「打印预览…」。中望/浩辰最终重建后的验证限制见发布说明（中望启动空白为宿主/试用现象，与插件无关）。</li>
+        </ul>
+        <div class="note warn"><b>说明：</b>浩辰/中望无 Ribbon/经典菜单，因此“使用说明”按钮不在这些宿主出现；可用命令 <code>SOHELP</code> 或在浏览器收藏本页固定网址。浩辰/中望构建与 AutoCAD 构建共用 <code>%APPDATA%\SmartOpsCAD</code> 设置与日志。</div>
       </div>
     </section>
 
@@ -513,7 +527,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:24px 4px 0;displ
         </figure>
         <div class="card">
           <h3><span class="dot"></span>v1.3.2 新预览</h3>
-          <p>在批量转 PDF 对话框点 <b>「打印预览…」</b> 打开预览窗口：左侧为已勾选图纸列表（按表格顺序），右侧为白底图片区，可「上一张 / 下一张」或点列表切换。</p>
+          <p>在批量转 PDF 对话框点 <b>「打印预览…」</b> 打开预览窗口：左侧为已勾选图纸列表（按表格顺序），右侧为白底图片区，可「上一张 / 下一张」或点列表切换。v1.3.26 起，<b>批量打印</b>对话框左下也新增了「打印预览…」按钮（使用当前已勾选行、样式表与边距，busy 时禁用），实体打印前可先核对方向与内容。</p>
           <ul style="padding-left:20px;font-size:13.5px">
             <li><b>高分辨率</b>：用 <code>PublishToWeb PNG.pc3</code> 出图，优先 <b>4K UHD 3840×2160</b>，依次回退 QHD 2560×1440 / FHD 1920×1080。</li>
             <li><b>自动裁切</b>：加载 PNG 后按非背景像素识别图框外框并裁切——普通图框得到紧贴外框的整页预览（无白边、朝向正确，A2+1/4 旋转框显示为竖版 420:743）。</li>
@@ -565,8 +579,10 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:24px 4px 0;displ
     <!-- 09 -->
     <section class="sec reveal" id="faq">
       <div class="sec-head"><span class="num">09</span><h2>常见问题</h2><span class="sub">FAQ</span></div>
+      <details open><summary>浩辰CAD 2017 / 中望CAD 2021 怎么加载智能出图？</summary><div class="dbody">这两个宿主没有功能区/经典菜单入口，也没有 <code>SOUI</code>。在交付包中分别取 <code>浩辰CAD2017_x64\SmartOps.dll</code> 或 <code>中望CAD2021_x64\SmartOps.dll</code>，复制到固定目录；启动 CAD 后在命令行输入 <code>NETLOAD</code> 选择对应 DLL。每会话都要重新 NETLOAD，或输入 <code>APPLOAD</code> → 启动组/启动套件 → 内容 → 添加该 DLL 以自动加载。中望 2021 实测体检、单张/合并 PDF 通过；浩辰 2017 实测识图、目录、体检通过，<b>自动打印/PDF 暂不可用</b>（见下一条）。</div></details>
+      <details><summary>为什么浩辰CAD 2017 的 SOPDF / SOPRINT 不生成文件？</summary><div class="dbody">本机浩辰 2017 标准版的 .NET PlotEngine 一调用 <code>BeginPage</code> 就触发浩辰自身崩溃（弹“浩辰CAD错误报告”）。试过 PlotProgressDialog、OnBeginPlot/OnBeginSheet、提前提交事务/释放锁、改 lastPage/plotToFile 参数均不能绕过；这是宿主 2017 引擎问题，不是 DLL 没加载。为避免把 CAD 带崩，v1.3.26 的浩辰 2017 构建在入口处禁用自动出图：执行 <code>SOPDF</code>/<code>SOPRINT</code> 会返回中文提示，不生成 PDF 也不会崩；识图、目录、体检不受影响。请用浩辰自带的 PLOT 手工出图，或换中望/AutoCAD 版。</div></details>
       <details open><summary>安装后顶部看不到“智能操作”？</summary><div class="dbody">先确认已完全退出并重启 AutoCAD / 天正。在命令行输入 <code>SOUI</code> 回车重新尝试挂载功能区 / 经典菜单并弹窗报告原因；也可输入 <code>RIBBON</code> 打开功能区再看「智能操作」选项卡。经典菜单模式会在顶部菜单栏出现「智能操作」下拉。所有 8 个命令随时可在命令行直接使用，不依赖功能区分支。</div></details>
-      <details><summary>v1.3.24 安装时报文件被占用 / 覆盖失败？</summary><div class="dbody">旧 DLL 正被运行中的 AutoCAD 加载。请保存图纸后完全退出 AutoCAD / 天正（不只是关闭图纸），再运行 <code>智能出图_v1.3.24_安装包.exe</code> 点「安装 / 修复」，完成后重新启动。升级前建议先备份当前工作版本。</div></details>
+      <details><summary>v1.3.26 安装时报文件被占用 / 覆盖失败？</summary><div class="dbody">旧 DLL 正被运行中的 AutoCAD 加载。请保存图纸后完全退出 AutoCAD / 天正（不只是关闭图纸），再运行 <code>智能出图_v1.3.26_安装包.exe</code> 点「安装 / 修复」，完成后重新启动。升级前建议先备份当前工作版本。</div></details>
       <details><summary>AutoCAD 2010 装了没反应 / 没有「智能操作」？</summary><div class="dbody">这是 v1.3.3 及更早版本的问题：R18（AutoCAD 2010）构建误用了 .NET Framework 4.0 编译器，DLL 为 v4.0.30319 目标，而 AutoCAD 2010 宿主是 CLR 2.0，无法加载。v1.3.4 起 2010 构建改用 .NET 3.5 编译器，产物为 v2.0.50727 目标。请安装 v1.3.6 安装包（安装前退出全部 AutoCAD / 天正），重启 AutoCAD 2010 / T20；若仍不出现，在 2010 命令行输入 <code>NETLOAD</code> 选择 <code>%APPDATA%\Autodesk\ApplicationPlugins\SmartOpsCAD.bundle\Contents\R18.0\SmartOps.dll</code> 看是否加载，并把日志最后几行发给我们。</div></details>
       <details><summary>图纸目录顺序不对 / 自然图幅还显示“A2标准尺寸”？</summary><div class="dbody">在 v1.3.2 中打开已有图纸后执行一次 <code>SOREFRESH</code>：会按图号自然排序重排、把自然图幅改简称并把行数补成满页。新生成用 <code>SOCATALOG</code> 直接就是图号顺序。<code>电施 -09</code> 与 <code>电施-09</code> 中的空格不会影响排序。</div></details>
       <details><summary>生成的图号为什么多了空格（电施 -01）？</summary><div class="dbody">v1.3.2 及更早版本在解析天正 <code>TDbText</code> / TCH 文字时，会把炸开后的每一段文字（如 <code>电施</code> 与 <code>-01</code>）之间多拼一个空格。v1.3.3 已改为无缝拼接；同时读取旧图框时会自动规范化 <code>DRAWING_NO</code>（去掉破折号两侧多余空白），所以旧图纸无需重做识图，打开批量表格 / 目录并执行 <code>SOREFRESH</code> 后就显示 <code>电施-01</code>，PDF 文件名也同步为 <code>电施-09一（二）层照明平面图.pdf</code>。若要把 DWG 里已存属性本身也洗净，再执行一次 SOINFO 图层设置即可。</div></details>
@@ -589,6 +605,25 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:24px 4px 0;displ
       <div class="sec-head"><span class="num">10</span><h2>版本记录</h2><span class="sub">Changelog</span></div>
       <div class="card">
         <div class="timeline">
+          <div class="tl-item">
+            <b>合并 SOPRINT 实体打印修复与打印预览（版本升至 v1.3.26）</b><span class="ver">v1.3.26</span>
+            <ul>
+              <li><b>来源：</b>工作区另一文件夹的 v1.3.24 重封装（版本号不变、只修 SOPRINT）已合并进本版；该文件夹保持只读未改。</li>
+              <li><b>SOPRINT 实体打印：</b><code>BeginDocument</code> 的 plotToFile 改为 <code>!string.IsNullOrEmpty(outputPath)</code>——物理打印机 outputPath 为 null 时不再抛 <code>eNoFileName</code>；PDF/预览仍按文件输出。</li>
+              <li><b>实体打印方向：</b>无 outputPath 时按目标页正立宽高与 <code>PlotPaperSize</code> 介质自然方向选择 Degrees090/Degrees000，竖版 A4 图纸目录不再横打；PDF/预览旋转逻辑不变。</li>
+              <li><b>打印预览按钮：</b>批量打印窗口左下新增「打印预览…」，复用 PdfPreviewForm，使用已勾选行/样式/边距，busy 时禁用。</li>
+              <li>重编 AutoCAD 八目标、浩辰 2017 与中望 2021 构建；AutoCAD 2024 回归单张/合并 PDF 通过；安装器 v1.3.26 沙盒验证通过；浩辰自动打印限制不变。</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <b>新增浩辰CAD 2017 / 中望CAD 2021 多宿主适配</b><span class="ver">v1.3.25</span>
+            <ul>
+              <li><b>构建：</b>新增 <code>build-multicad.ps1</code>，从同一套 src 生成宿主机专属源码；中望命名空间 <code>Autodesk.AutoCAD → ZwSoft.ZwCAD</code>（<code>AcadApplication → ZcadApplication</code>），浩辰 <code>Autodesk.AutoCAD → GrxCAD</code>。两宿主无 Ribbon/经典菜单/SOUI，用 NETLOAD / APPLOAD 启动组 + 命令。</li>
+              <li><b>中望CAD 2021 x64：</b>实测加载、SOHEALTH（3 空间 3 图框 0 错 0 警）、SOPDF 单张 3 PDF 与合并 3 页通过。新增 PDF 1.7 压缩 XRef 流/ObjStm 读取，支持合并；默认 PDF 设备优先 <code>DWG to PDF.pc5</code>，不再误选 Microsoft Print to PDF。</li>
+              <li><b>浩辰CAD 2017 x64：</b>实测加载、SORECOGALL（6 图框）、SOCATALOG（1 表 1 条）、SOHEALTH（20 图框，0 错 1 警 19 过）。<b>自动出图暂不可用：</b>本机 2017 标准版 PlotEngine.BeginPage 触发宿主崩溃，已安全禁用 SOPDF/SOPRINT 并返回中文提示，不崩 CAD；请手工 PLOT 或换中望/AutoCAD。</li>
+              <li>AutoCAD 2010–2024 八目标同步重编；PDF 引擎压缩流读取对 AutoCAD 回归通过。详见包内 <code>使用说明.txt</code> 与 <code>发布说明_v1.3.26.txt</code>。</li>
+            </ul>
+          </div>
           <div class="tl-item">
             <b>目录预览修正：列名与目录表一致（序号…备注）+ 双击任意行跳到图框核对</b><span class="ver">v1.3.24</span>
             <ul>
@@ -779,7 +814,7 @@ footer{border-top:1px solid var(--line);margin-top:38px;padding:24px 4px 0;displ
     </section>
 
     <footer>
-      <div><b>智能出图</b>（SmartOpsCAD）v1.3.24 · 使用说明<br><span class="small">AutoCAD 建筑电气制图插件 · C# 5（2013–2024）/ C# 3.5（2010）· .NET Framework 3.5/4.x · WinForms · Windows x64</span></div>
+      <div><b>智能出图</b>（SmartOpsCAD）v1.3.26 · 使用说明<br><span class="small">AutoCAD / 浩辰CAD 2017 / 中望CAD 2021 建筑电气制图插件 · C# 5（2013–2024）/ C# 3.5（2010）· .NET Framework 3.5/4.x · WinForms · Windows x64</span></div>
       <div class="footer-links"><a href="#intro">回到顶部</a><a href="#commands">命令速查</a><a href="#faq">常见问题</a></div>
     </footer>
   </main>
